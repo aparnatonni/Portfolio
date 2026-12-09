@@ -7,7 +7,7 @@ export const site = {
   location: "Sylhet, Bangladesh",
   email: "aparnatonni@gmail.com",
   // Update this to your real production domain before deploying.
-  url: "https://aparnatonni.vercel.app",
+  url: "https://tonniranidey.vercel.app",
   resume: "/resume.pdf",
   links: {
     github: "https://github.com/aparnatonni",
