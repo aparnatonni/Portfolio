@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { Github } from "@/components/icons";
 import { ProjectCover } from "@/components/project-cover";
+import { ProjectGallery } from "@/components/project-gallery";
 import { buttonClasses } from "@/components/ui/button";
 import { getProjectBySlug, projects } from "@/data/projects";
 import { site } from "@/data/site";
@@ -132,6 +133,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {project.description}
           </p>
         </section>
+
+        {project.gallery && project.gallery.length > 0 ? (
+          <ProjectGallery title={project.title} images={project.gallery} />
+        ) : null}
 
         <section className="mt-10">
           <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-foreground">

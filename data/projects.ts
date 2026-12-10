@@ -14,6 +14,11 @@ export type ProjectEndpoint = {
   access: string;
 };
 
+export type ProjectGalleryImage = {
+  src: string;
+  alt: string;
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -42,6 +47,8 @@ export type Project = {
   snippet?: ProjectSnippet;
   /** Optional endpoint table (DevPulse). */
   endpoints?: ProjectEndpoint[];
+  /** Optional screenshots shown on the detail page. */
+  gallery?: ProjectGalleryImage[];
   /** Gradient used for the placeholder when the cover image is missing. */
   gradient: string;
 };
@@ -56,6 +63,12 @@ export const projects: Project[] = [
     description:
       "GearUp lets users browse sports gear, rent it for a chosen period, and pay online. It has a REST API backend and a Next.js frontend.",
     image: "/projects/gearup.png",
+    gallery: [
+      {
+        src: "/projects/gearup-2.png",
+        alt: "GearUp homepage with the hero and featured gear section",
+      },
+    ],
     techStack: [
       "Next.js",
       "TypeScript",
