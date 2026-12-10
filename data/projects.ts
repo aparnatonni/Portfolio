@@ -123,6 +123,12 @@ export const projects: Project[] = [
     description:
       "NestMate is a Next.js frontend consuming a custom REST API. Tenants search for homes and roommates, landlords manage listings, and admins oversee the platform, each with their own role-based dashboard.",
     image: "/projects/nestmate.png",
+    gallery: [
+      {
+        src: "/projects/nestmate-2.png",
+        alt: "NestMate featured listings with studio, house and apartment cards",
+      },
+    ],
     techStack: [
       "Next.js",
       "TypeScript",
