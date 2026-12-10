@@ -1,20 +1,13 @@
-"use client";
-
-import { AnimatePresence } from "framer-motion";
-import { Check, ExternalLink } from "lucide-react";
-import { useCallback, useState } from "react";
-import { Github } from "@/components/icons";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { projects, type Project } from "@/data/projects";
-import { ProjectModal } from "./project-modal";
-import { ProjectPreview } from "./project-preview";
+import { hasProjectImage } from "@/lib/project-image";
+import { ProjectCover } from "./project-cover";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
 import { buttonClasses } from "./ui/button";
 
 export function Projects() {
-  const [active, setActive] = useState<Project | null>(null);
-  const close = useCallback(() => setActive(null), []);
-
   return (
     <section
       id="projects"
@@ -25,7 +18,7 @@ export function Projects() {
           <SectionHeading
             eyebrow="Projects"
             title="Things I've built"
-            description="Full-stack apps, an open-source math library, and developer tools. Select any card to read the full project breakdown."
+            description="Full-stack apps, backend APIs, an open-source math library, and developer tools. Open any project for the full breakdown."
           />
         </Reveal>
 
@@ -54,76 +47,45 @@ export function Projects() {
               >
                 <ProjectCard
                   project={project}
-                  onOpen={() => setActive(project)}
+                  hasImage={hasProjectImage(project.image)}
                 />
               </Reveal>
             );
           })}
         </div>
       </div>
-
-      <AnimatePresence>
-        {active ? (
-          <ProjectModal key={active.slug} project={active} onClose={close} />
-        ) : null}
-      </AnimatePresence>
     </section>
   );
 }
 
 function ProjectCard({
   project,
-  onOpen,
+  hasImage,
 }: {
   project: Project;
-  onOpen: () => void;
+  hasImage: boolean;
 }) {
   return (
-    <article
-      onClick={onOpen}
-      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_24px_60px_-32px_rgba(99,102,241,0.55)]"
-    >
-      <ProjectPreview
-        project={project}
+    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_24px_60px_-32px_rgba(99,102,241,0.55)]">
+      <ProjectCover
+        image={project.image}
+        title={project.title}
+        gradient={project.gradient}
+        hasImage={hasImage}
         className="h-40"
-        sizes="(min-width: 768px) 50vw, 100vw"
+        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
       />
 
       <div className="flex flex-1 flex-col p-6">
-        <div>
-          <h3 className="text-lg font-semibold tracking-tight">
-            {project.title}
-          </h3>
-          <p className="text-sm text-accent">{project.subtitle}</p>
-        </div>
-
-        <p className="mt-3 text-sm font-medium text-foreground">
+        <h3 className="text-lg font-semibold tracking-tight">
+          {project.title}
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-muted">
           {project.summary}
         </p>
-        <p className="mt-2 text-sm leading-relaxed text-muted">
-          {project.description}
-        </p>
-
-        <h4 className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
-          Key features
-        </h4>
-        <ul className="mt-2 space-y-1.5">
-          {project.features.map((feature) => (
-            <li
-              key={feature}
-              className="flex items-start gap-2 text-sm leading-relaxed text-muted"
-            >
-              <Check
-                className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                aria-hidden="true"
-              />
-              <span className="line-clamp-2">{feature}</span>
-            </li>
-          ))}
-        </ul>
 
         <ul className="mt-4 flex flex-wrap gap-1.5">
-          {project.tech.map((tech) => (
+          {project.techStack.map((tech) => (
             <li
               key={tech}
               className="rounded-full border border-border bg-background px-2.5 py-0.5 text-xs text-muted"
@@ -133,44 +95,15 @@ function ProjectCard({
           ))}
         </ul>
 
-        <div
-          className="mt-auto flex flex-wrap items-center gap-2 pt-5"
-          onClick={(event) => event.stopPropagation()}
-        >
-          {project.links.map((link) => {
-            const external = link.href.startsWith("http");
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noopener noreferrer" : undefined}
-                className={buttonClasses({
-                  variant: "outline",
-                  size: "sm",
-                })}
-              >
-                {link.label === "GitHub" ? (
-                  <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-                {link.label}
-              </a>
-            );
-          })}
-          <button
-            type="button"
-            onClick={onOpen}
-            aria-label={`View details for ${project.title}`}
-            className={buttonClasses({
-              variant: "primary",
-              size: "sm",
-              className: "ml-auto",
-            })}
+        <div className="mt-auto pt-5">
+          <Link
+            href={`/projects/${project.slug}`}
+            aria-label={`View more about ${project.title}`}
+            className={buttonClasses({ variant: "primary", size: "sm" })}
           >
-            View details
-          </button>
+            View more
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </article>

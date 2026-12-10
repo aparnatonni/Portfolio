@@ -1,47 +1,49 @@
 import Image from "next/image";
-import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
-type ProjectPreviewProps = {
-  project: Project;
+type ProjectCoverProps = {
+  image: string;
+  title: string;
+  gradient: string;
+  hasImage: boolean;
   className?: string;
   sizes?: string;
+  priority?: boolean;
 };
 
-export function ProjectPreview({
-  project,
+export function ProjectCover({
+  image,
+  title,
+  gradient,
+  hasImage,
   className,
-  sizes = "(min-width: 768px) 50vw, 100vw",
-}: ProjectPreviewProps) {
-  const hasImage =
-    project.screenshot.length > 0 &&
-    !project.screenshot.trim().startsWith("TODO");
-
+  sizes = "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw",
+  priority = false,
+}: ProjectCoverProps) {
   return (
     <div className={cn("relative overflow-hidden", className)}>
       {hasImage ? (
         <Image
-          src={project.screenshot}
-          alt={`${project.title} preview`}
+          src={image}
+          alt={`${title} cover`}
           fill
           sizes={sizes}
+          priority={priority}
           className="object-cover"
         />
       ) : (
         <div
           role="img"
-          aria-label={`Preview placeholder for ${project.title}`}
+          aria-label={`Placeholder cover for ${title}`}
           className={cn(
             "flex h-full w-full flex-col items-center justify-center gap-1.5 bg-linear-to-br px-6 text-center text-white",
-            project.gradient
+            gradient,
           )}
         >
           <span aria-hidden="true" className="font-mono text-2xl opacity-80">
             ∑ x²
           </span>
-          <span className="text-lg font-semibold tracking-tight">
-            {project.title}
-          </span>
+          <span className="text-lg font-semibold tracking-tight">{title}</span>
           <span className="text-[10px] uppercase tracking-[0.28em] text-white/70">
             Preview coming soon
           </span>
